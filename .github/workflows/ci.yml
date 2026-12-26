@@ -7,7 +7,10 @@ on:
 jobs:
   lint:
     name: Lint & Validate
-    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && 'self-hosted-turbo' || 'ubuntu-24.04' }}
+    # This repository is public. Hosted minutes are free for public repositories,
+    # so no self-hosted runner is used and no fork pull request can reach our
+    # infrastructure.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
@@ -42,7 +45,10 @@ jobs:
 
   security:
     name: Security Scan
-    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && 'self-hosted-turbo' || 'ubuntu-24.04' }}
+    # This repository is public. Hosted minutes are free for public repositories,
+    # so no self-hosted runner is used and no fork pull request can reach our
+    # infrastructure.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Trivy IaC Scan
